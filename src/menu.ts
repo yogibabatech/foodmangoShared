@@ -4,6 +4,13 @@
  * Money is integer paise.
  */
 
+/** How a dish looks on the customer menu: steam for hot, frost for cool. */
+export type DishVibe = 'none' | 'hot' | 'cool';
+
+/** Missing or unknown values (old data, old servers) count as "none". */
+export const dishVibe = (value: unknown): DishVibe =>
+  value === 'hot' || value === 'cool' ? value : 'none';
+
 export interface PublicAddon {
   id: string;
   name: string;
@@ -33,6 +40,8 @@ export interface PublicItem {
   /** A full URL, or null when the item has no picture. */
   imageUrl: string | null;
   isVeg: boolean;
+  /** How the dish looks on the menu. Missing or unknown means "none". */
+  vibe?: DishVibe;
   /** The cheapest available variant, for "from Rs X" on the list. */
   startingPricePaise: number;
   variants: PublicVariant[];
