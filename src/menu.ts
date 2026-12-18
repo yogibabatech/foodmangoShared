@@ -42,6 +42,8 @@ export interface PublicItem {
   isVeg: boolean;
   /** How the dish looks on the menu. Missing or unknown means "none". */
   vibe?: DishVibe;
+  /** The Super Admin picked this dish for the home screen. Missing means false. */
+  featured?: boolean;
   /** The cheapest available variant, for "from Rs X" on the list. */
   startingPricePaise: number;
   variants: PublicVariant[];
